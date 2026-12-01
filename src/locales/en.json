@@ -1268,6 +1268,7 @@
     "yourUsername": "Your permanent username",
     "keepUsername": "Keep this number for your records. You can also sign in using your email once the account is activated.",
     "recoveryDemo": "Password recovery is not currently available.",
+    "TERMS_NOT_ACCEPTED": "Accept the current Terms and Conditions (1.0).",
     "registrationError": "Could not create the account. Please try again."
   },
   "profile": {
@@ -2333,5 +2334,17 @@
     "retry": "Retry",
     "actions": "Actions",
     "responsibleUnassigned": "Unassigned"
+  },
+  "emailDomain": {
+    "check": "Check email domain",
+    "checking": "Checking…",
+    "mailExchangeFound": "Mail exchange found (MX).",
+    "domainNotFound": "Domain not found.",
+    "noMxFound": "No MX records found.",
+    "nullMx": "Domain does not accept email (null MX).",
+    "unavailable": "DNS service unavailable. Try again.",
+    "invalid": "Enter a valid email domain.",
+    "disclaimer": "Google Public DNS checks only the domain, not mailbox ownership.",
+    "invitationEmail": "The invitation email is used automatically."
   }
 }

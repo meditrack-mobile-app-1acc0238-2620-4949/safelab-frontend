@@ -93,14 +93,14 @@ export const useAuthStore = defineStore('identity-access-auth', {
         return false
       } finally { this.loading = false }
     },
-    validatePersonal(form){
+    validatePersonal(form, invited=false){
       if(!isValidName(form.firstName||'')||!isValidName(form.lastName||''))return 'invalidName'
-      if(!isValidEmail(form.email||''))return 'invalidEmail'
+      if(!invited&&!isValidEmail(form.email||''))return 'invalidEmail'
       if(!isValidPhone(form.phone||''))return 'invalidPhone'
       if(!isValidPassword(form.password||''))return 'invalidPassword'
       if(form.password!==form.confirmPassword)return 'passwordMismatch'
       const used=useSafeLabDemoStore().data.users.some(u=>normalizedEmail(u.email)===normalizedEmail(form.email))
-      if(used)return 'duplicateEmail'
+      if(!invited&&used)return 'duplicateEmail'
       return ''
     },
     async registerCompany(form) {
@@ -111,19 +111,19 @@ export const useAuthStore = defineStore('identity-access-auth', {
         await apiClient.post('/auth/register/company', {
           companyName: form.companyName, ruc:String(form.ruc), segment:form.segment,
           corporateEmail:form.corporateEmail, firstName:form.firstName, lastName:form.lastName,
-          email:form.email, password:form.password, phone:form.phone
+          email:form.email, password:form.password, phone:form.phone, termsAccepted:form.termsAccepted, termsVersion:form.termsVersion
         })
         this.registerMessage='pendingActivation';return true
       } catch (error) { this.error = error.code || 'invalidCompany'; return false }
     },
     async registerInvited(form) {
       this.error = ''; this.generatedUsername = ''
-      const validation = this.validatePersonal(form)
+      const validation = this.validatePersonal(form,true)
       if (validation) { this.error = validation; return false }
       try {
         await apiClient.post('/auth/register/invitation', {
           code: form.invitationCode, firstName:form.firstName, lastName:form.lastName,
-          phone:form.phone, password:form.password
+          phone:form.phone, password:form.password, termsAccepted:form.termsAccepted, termsVersion:form.termsVersion
         })
         this.registerMessage='pendingActivation';return true
       } catch (error) { this.error = error.code || 'invalidInvitation'; return false }
