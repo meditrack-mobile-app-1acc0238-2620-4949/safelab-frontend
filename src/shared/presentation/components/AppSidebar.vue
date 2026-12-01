@@ -8,7 +8,7 @@ import { useAuthStore } from '@/boundedcontext/identityaccess/application/stores
 
 const route = useRoute()
 const router = useRouter()
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const appStore = useAppStore()
 const authStore = useAuthStore()
 
@@ -89,6 +89,7 @@ async function logout() {
         <strong>{{ currentRoleLabel }}</strong>
       </div>
 
+      <a class="nav-group-link" :href="String(locale).startsWith('es')?'/terms-es.html':'/terms-en.html'" target="_blank" rel="noopener noreferrer"><i class="pi pi-file" aria-hidden="true"></i><span>{{String(locale).startsWith('es')?'Términos y condiciones':'Terms and Conditions'}}</span></a>
       <button class="logout-button" type="button" @click="logout">
         <i class="pi pi-sign-out" aria-hidden="true"></i>
         <span>{{ t('auth.logout') }}</span>

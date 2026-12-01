@@ -1268,6 +1268,7 @@
     "yourUsername": "Tu usuario permanente",
     "keepUsername": "Guarda este número. Cuando actives la cuenta también podrás ingresar con tu correo.",
     "recoveryDemo": "La recuperación de contraseña no está disponible por el momento.",
+    "TERMS_NOT_ACCEPTED": "Acepta los Términos y condiciones vigentes (1.0).",
     "registrationError": "No se pudo crear la cuenta. Inténtalo nuevamente."
   },
   "profile": {
@@ -2333,5 +2334,17 @@
     "retry": "Reintentar",
     "actions": "Acciones",
     "responsibleUnassigned": "Sin asignar"
+  },
+  "emailDomain": {
+    "check": "Comprobar dominio del correo",
+    "checking": "Consultando…",
+    "mailExchangeFound": "Servidor de correo encontrado (MX).",
+    "domainNotFound": "Dominio no encontrado.",
+    "noMxFound": "No se encontraron registros MX.",
+    "nullMx": "El dominio no recibe correo (MX nulo).",
+    "unavailable": "Servicio DNS no disponible. Reintenta.",
+    "invalid": "Ingresa un dominio de correo válido.",
+    "disclaimer": "Google Public DNS comprueba solo el dominio, no la titularidad del buzón.",
+    "invitationEmail": "El correo de la invitación se utiliza automáticamente."
   }
 }
